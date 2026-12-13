@@ -1,0 +1,16 @@
+# 가상환경
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# 개인정보: 카카오톡 원본 대화 및 생성 결과물
+*.csv
+KakaoTalk_*.txt
+*.txt
+!requirements.txt
+
+# 편집기/OS
+.vscode/
+.DS_Store
+Thumbs.db
