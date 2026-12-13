@@ -14,3 +14,11 @@ KakaoTalk_*.txt
 .vscode/
 .DS_Store
 Thumbs.db
+
+# API 키 및 환경변수 보호
+.env
+.env.*
+!.env.example
+
+# Streamlit 비밀정보
+.streamlit/secrets.toml
