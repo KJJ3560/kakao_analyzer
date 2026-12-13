@@ -45,20 +45,31 @@ def to_24h(ampm: str, hour: int) -> int:
 
 
 def detect_encoding(path: Path) -> str:
-    raw = path.read_bytes()
+    return detect_encoding_bytes(path.read_bytes())
+
+
+def detect_encoding_bytes(raw: bytes) -> str:
     for enc in ("utf-8-sig", "cp949", "utf-16"):
         try:
             raw.decode(enc)
             return enc
         except UnicodeDecodeError:
             continue
-    raise ValueError(f"인코딩을 판별할 수 없습니다: {path.name}")
+    raise ValueError("인코딩을 판별할 수 없습니다 (UTF-8 / CP949 / UTF-16 지원).")
 
 
 def parse_kakao(path: Path) -> pd.DataFrame:
-    enc = detect_encoding(path)
-    with path.open("r", encoding=enc) as f:  # 읽기 전용
-        lines = f.read().splitlines()
+    raw = path.read_bytes()  # 읽기 전용
+    return parse_kakao_text(raw.decode(detect_encoding_bytes(raw)))
+
+
+def parse_kakao_bytes(raw: bytes) -> pd.DataFrame:
+    """업로드된 TXT 바이트를 파싱한다 (Streamlit 앱에서 사용)."""
+    return parse_kakao_text(raw.decode(detect_encoding_bytes(raw)))
+
+
+def parse_kakao_text(text: str) -> pd.DataFrame:
+    lines = text.splitlines()
 
     records: list[dict] = []
     current_date: tuple[int, int, int] | None = None
